@@ -1,0 +1,41 @@
+process_safety_obs:
+  rule:
+    # ---- SAFETY ----
+    - safe:
+      - flag: 1
+        value: >
+         Generate a safe observation.
+        frequency: 0.35
+      - flag: 0
+        value: >
+         Generate an unsafe observation.
+        frequency: 0.65
+    # ---- TOPIC ----
+    - topic: 
+      - flag: pdo_uncontroll_motion
+        value: >
+         Your observation should relate to Potential Dropped Objects (PDO).
+        frequency: 0.25
+      - flag: barriers
+        value: >
+         Your observation should relate to the use of barriers.
+        frequency: 0.25
+      - flag: human_factors
+        value: > 
+         Your observation must center around the human factors.
+        frequency: 0.25
+  var:
+    # ---- LENGTH ----
+    - length: 
+      - flag: very_short
+        value: "5-15"
+        frequency: 0.28
+      - flag: short
+        value: "15-40"
+        frequency: 0.29
+      - flag: medium
+        value: "35-50"
+        frequency: 0.28
+      - flag: long
+        value: "50-80"
+        frequency: 0.15

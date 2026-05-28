@@ -1,0 +1,84 @@
+[project]
+name = "sdg-feature-combos"
+version = "0.1.0"
+description = "Compute feature combinations for LLM-based AttrPrompt synthetic text data generation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Sumi Lee", email = "sumilee1234@proton.me" }]
+keywords = [
+    "synthetic data",
+    "synthetic text",
+    "text generation",
+    "nlp",
+    "llm",
+    "data augmentation",
+    "feature combinations",
+    "stratified sampling",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+    "pyyaml>=6.0.3",
+]
+
+[project.urls]
+Repository = "https://github.com/Sumi-Lee444/sdg-feature-combos"
+Issues = "https://github.com/Sumi-Lee444/sdg-feature-combos/issues"
+
+[build-system]
+requires = ["setuptools>=42.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sdg_feature_combos = ["py.typed"]
+
+[tool.ruff]
+line-length = 77
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E",    # style errors
+    "W",    # style warnings
+    "F",    # unused/undefined
+    "I",    # import order
+    "UP",   # modern syntax
+    "B",    # common bugs
+    "C4",   # comprehensions
+    "SIM",  # simplifiable code
+    "RUF",  # ruff-specific
+    "D",    # docstring style
+    "ANN",  # type annotations
+]
+ignore = [
+    "E501",  # line length (ruff already enforces this)
+    "B905",  #  zip inputs are always same length by construction
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"  # enforces Google-style docstrings
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.2.0",
+    "twine>=6.1.0",
+    "ruff>=0.14.6",
+]
